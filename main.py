@@ -1,17 +1,29 @@
-"""One-Line: The Worst Advice You Ever Got — entry for make.fun.
+"""Worst advice ever actually followed."""
 
-Writes the entry to output/entry.txt and prints it.
-"""
+ENTRY = (
+    "'Just wing the presentation'—I did, and my slides "
+    "became modern art while my boss became a historian."
+)
 
-import os
 
-ENTRY = "Worst advice ever: 'Just reply-all with your honest feelings—email was invented for closure.'"
+CHAR_LIMIT = 140
+
+
+def validate(entry: str) -> str:
+    if len(entry) > CHAR_LIMIT:
+        raise SystemExit(f"confession too long: {len(entry)}/{CHAR_LIMIT} chars")
+    if "\n" in entry:
+        raise SystemExit("one line only")
+    return entry
 
 
 def main() -> None:
-    os.makedirs("output", exist_ok=True)
-    with open("output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    import os
+    from pathlib import Path
+
+    out = Path(os.getenv("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(validate(ENTRY) + "\n", encoding="utf-8")
     print(ENTRY)
 
 
